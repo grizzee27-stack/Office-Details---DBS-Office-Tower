@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DBS Bank Tower — Investment Fact Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0f12;
+    --surface: #161820;
+    --surface-2: #1d1f28;
+    --border: #2a2d3a;
+    --border-light: #33374a;
+    --text: #dde1f0;
+    --text-muted: #6b7194;
+    --text-dim: #9499b8;
+    --gold: #f0c060;
+    --gold-dim: #a07a30;
+    --green: #4adf8a;
+    --green-dim: #1e5e3a;
+    --blue: #60a8f0;
+    --blue-dim: #1e3e6a;
+    --purple: #b060f0;
+    --red: #f06060;
+    --orange: #f0a040;
+    --teal: #40d0c0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .wrapper { max-width: 980px; margin: 0 auto; padding: 48px 40px 80px; }
+
+  /* HEADER */
+  .doc-header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 48px; }
+  .badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 3px 9px; display: inline-block;
+  }
+  .badge-gold  { color: var(--gold);  background: rgba(240,192,96,0.1);  border: 1px solid rgba(240,192,96,0.25); }
+  .badge-green { color: var(--green); background: rgba(74,223,138,0.08); border: 1px solid rgba(74,223,138,0.2); }
+  .badge-blue  { color: var(--blue);  background: rgba(96,168,240,0.08); border: 1px solid rgba(96,168,240,0.2); }
+  .badge-teal  { color: var(--teal);  background: rgba(64,208,192,0.08); border: 1px solid rgba(64,208,192,0.2); }
+  h1.doc-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 30px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, #f0c060, #f0e0a0, #d0a040);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .doc-subtitle { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; color: var(--text-muted); margin-bottom: 14px; }
+  .meta-row {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    color: var(--text-muted); letter-spacing: 0.05em;
+    display: flex; gap: 20px; flex-wrap: wrap;
+  }
+  .meta-row span { color: var(--blue); }
+
+  /* SECTION */
+  .section { margin-bottom: 48px; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 8.5px;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700;
+    color: var(--text); border-bottom: 1px solid var(--border);
+    padding-bottom: 10px; margin-bottom: 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .icon-box {
+    width: 22px; height: 22px; background: var(--surface-2);
+    border: 1px solid var(--border-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; flex-shrink: 0;
+  }
+
+  /* SPECS GRID */
+  .specs-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--border); border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .spec-cell { background: var(--surface); padding: 14px 16px; }
+  .spec-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 8px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 4px;
+  }
+  .spec-val {
+    font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+    color: var(--text); line-height: 1.3;
+  }
+  .spec-val.gold   { color: var(--gold); }
+  .spec-val.green  { color: var(--green); }
+  .spec-val.blue   { color: var(--blue); }
+  .spec-val.orange { color: var(--orange); }
+  .spec-val.teal   { color: var(--teal); }
+  .spec-note { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+  /* COMPLEX */
+  .complex-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .complex-block {
+    background: var(--surface); border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .complex-block::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; }
+  .complex-block.gold::before  { background: var(--gold); }
+  .complex-block.blue::before  { background: var(--blue); }
+  .complex-block.green::before { background: var(--green); }
+  .complex-block.teal::before  { background: var(--teal); }
+  .complex-header { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .complex-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 8px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .complex-tag.gold  { color: var(--gold); }
+  .complex-tag.blue  { color: var(--blue); }
+  .complex-tag.green { color: var(--green); }
+  .complex-tag.teal  { color: var(--teal); }
+  .complex-body { padding: 14px 16px; }
+  .complex-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 5px 0; border-bottom: 1px solid rgba(42,45,58,0.5);
+    font-size: 12px; color: var(--text-dim);
+  }
+  .complex-item:last-child { border-bottom: none; }
+  .complex-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .dot-gold  { background: var(--gold); }
+  .dot-blue  { background: var(--blue); }
+  .dot-green { background: var(--green); }
+  .dot-teal  { background: var(--teal); }
+  .complex-item strong { color: var(--text); font-weight: 600; }
+
+  /* RETAIL GRID */
+  .retail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+  .retail-card { background: var(--surface); border: 1px solid var(--border); padding: 12px 14px; }
+  .retail-category {
+    font-family: 'JetBrains Mono', monospace; font-size: 7.5px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px;
+  }
+  .retail-name { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .retail-note { font-size: 11px; color: var(--text-muted); }
+
+  /* CONNECTIVITY */
+  .conn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .conn-pill {
+    background: var(--surface-2); border: 1px solid var(--border-light);
+    padding: 7px 14px; font-size: 12px; color: var(--text-dim);
+    display: flex; align-items: center; gap: 7px;
+  }
+  .conn-pill .dist {
+    font-family: 'JetBrains Mono', monospace; font-size: 9px;
+    color: var(--text-muted); letter-spacing: 0.04em;
+  }
+  .conn-pill.mrt { border-color: var(--green-dim); background: rgba(74,223,138,0.05); color: var(--green); }
+  .conn-pill.mrt .dist { color: rgba(74,223,138,0.6); }
+  .conn-pill.bus { border-color: var(--blue-dim); background: rgba(96,168,240,0.05); color: var(--blue); }
+  .conn-pill.bus .dist { color: rgba(96,168,240,0.6); }
+  .conn-pill.shuttle { border-color: rgba(240,192,96,0.3); background: rgba(240,192,96,0.05); color: var(--gold); }
+  .conn-pill.shuttle .dist { color: rgba(240,192,96,0.5); }
+
+  /* STREET BLOCK */
+  .street-block { background: var(--surface); border: 1px solid var(--border); padding: 16px 20px; margin-bottom: 14px; }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+    font-size: 11px; color: var(--text-muted); line-height: 1.7; font-style: italic;
+  }
+
+  @media (max-width: 680px) {
+    .wrapper { padding: 28px 18px 60px; }
+    .specs-grid { grid-template-columns: repeat(2, 1fr); }
+    .complex-wrap { grid-template-columns: 1fr; }
+    .retail-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="doc-header">
+    <div class="badge-row">
+      <span class="badge badge-gold">Investment Fact Sheet · Sections 01–03</span>
+      <span class="badge badge-teal">Grade A · Greenship Platinum (GBCI)</span>
+      <span class="badge badge-blue">Jl. Satrio / Kuningan</span>
+      <span class="badge badge-green">PT PMA Eligible · SHMSRS Strata</span>
+      <span class="badge badge-gold">Kunci Realty · May 2026</span>
+    </div>
+    <h1 class="doc-title">DBS Bank Tower</h1>
+    <p class="doc-subtitle">Ciputra World 1 Jakarta — Jl. Prof. Dr. Satrio Kav. 3-5, Karet Kuningan, Setiabudi, Jakarta Selatan</p>
+    <div class="meta-row">
+      <div>Developer: <span>PT Ciputra Property (Ciputra Group)</span></div>
+      <div>Architect: <span>RTKL Associates (USA)</span></div>
+      <div>Year Operational: <span>April 2013</span></div>
+      <div>Postal Code: <span>12940</span></div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 01 — BUILDING SPECIFICATIONS ══ -->
+  <div class="section">
+    <div class="section-label">Section 01</div>
+    <h2 class="section-title"><span class="icon-box">⬡</span> Building Specifications</h2>
+    <div class="specs-grid">
+      <div class="spec-cell">
+        <div class="spec-label">Building Grade</div>
+        <div class="spec-val gold">Grade A</div>
+        <div class="spec-note">Greenship Platinum — GBCI certified</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Total Floors</div>
+        <div class="spec-val">40 Floors</div>
+        <div class="spec-note">33 office floors effective NLA</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Total Leasable Area</div>
+        <div class="spec-val gold">73,000 m²</div>
+        <div class="spec-note">Ciputra official figure</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Typical Floor Plate</div>
+        <div class="spec-val gold">~2,000 m²</div>
+        <div class="spec-note">Column-free design throughout</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Ceiling Height</div>
+        <div class="spec-val">2.75 m</div>
+        <div class="spec-note">Floor-to-ceiling; standard Grade A</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Lift Zones</div>
+        <div class="spec-val">3 Zones</div>
+        <div class="spec-note">Low / Mid / High + service + executive</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Total Lifts</div>
+        <div class="spec-val">18 Units</div>
+        <div class="spec-note">High-speed; dedicated service &amp; exec lift</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Total Parking</div>
+        <div class="spec-val">1,250 Lots</div>
+        <div class="spec-note">Complex-wide; dedicated per AJB/PPJB</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Certificate Type</div>
+        <div class="spec-val green">SHMSRS</div>
+        <div class="spec-note">Strata title — PT PMA eligible ✓</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Land Title (Underlying)</div>
+        <div class="spec-val blue">HGB</div>
+        <div class="spec-note">Held by PT Ciputra Property</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">HGB Est. Remaining</div>
+        <div class="spec-val orange">~14–17 yrs</div>
+        <div class="spec-note">Verify exact term from seller/PPAT</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Year Operational</div>
+        <div class="spec-val">April 2013</div>
+        <div class="spec-note">Building age: 12 years</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Building Occupancy</div>
+        <div class="spec-val green">~90%</div>
+        <div class="spec-note">Indicative market data; active demand</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Green Certification</div>
+        <div class="spec-val teal">Platinum</div>
+        <div class="spec-note">Greenship Existing Building V.1.1 — GBCI</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Strata Available</div>
+        <div class="spec-val green">Yes</div>
+        <div class="spec-note">Both strata &amp; lease offered in market</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-label">Façade Design</div>
+        <div class="spec-val">Glass Curtain</div>
+        <div class="spec-note">Designed by RTKL Associates (USA)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 02 — COMPLEX & COMMERCIAL CONNECTIVITY ══ -->
+  <div class="section">
+    <div class="section-label">Section 02</div>
+    <h2 class="section-title"><span class="icon-box">⬡</span> Complex &amp; Commercial Connectivity</h2>
+
+    <div class="complex-wrap">
+      <div class="complex-block gold">
+        <div class="complex-header">
+          <span class="complex-tag gold">CW1 · Direct Podium Connection (same physical building)</span>
+        </div>
+        <div class="complex-body">
+          <div class="complex-item">
+            <div class="complex-dot dot-gold"></div>
+            <div><strong>Lotte Mall</strong> (formerly Lotte Shopping Avenue) — 140,000 sqm premium retail &amp; F&amp;B mall. Multi-level podium directly beneath DBS Tower; lobby-level access without exiting the building.</div>
+          </div>
+          <div class="complex-item">
+            <div class="complex-dot dot-gold"></div>
+            <div><strong>Raffles Hotel Jakarta</strong> — 5-star, 200 keys. Direct podium connection. Premier venue for client meetings and visiting executives from the Russian team.</div>
+          </div>
+          <div class="complex-item">
+            <div class="complex-dot dot-gold"></div>
+            <div><strong>Raffles Residences Jakarta</strong> — 80 ultra-premium branded units. Same podium as hotel; adds ultra-high-net-worth resident population to building catchment.</div>
+          </div>
+          <div class="complex-item">
+            <div class="complex-dot dot-gold"></div>
+            <div><strong>Ascott Kuningan / Somerset Grand Citra</strong> — serviced apartment, connected via podium. International corporate long-stay tenants; contributes to captive workforce pool.</div>
+          </div>
+          <div class="complex-item">
+            <div class="complex-dot dot-gold"></div>
+            <div><strong>Ciputra Artpreneur Center</strong> — 1,157-seat international-standard theatre, gallery &amp; museum (Hendra Gunawan collection). Jakarta's premier CBD cultural venue; major brand asset for the address.</div>
+          </div>
+        </div>
+      </div>
+      <div class="complex-block blue">
+        <div class="complex-header">
+          <span class="complex-tag blue">CW2 · Adjacent Integrated Block (same Jl. Satrio master development)</span>
+        </div>
+        <div class="complex-body">
+          <div class="complex-item">
+            <div class="complex-dot dot-blue"></div>
+            <div><strong>Tokopedia Tower</strong> — Grade A office, anchor tenant Tokopedia (GoTo Group). Complementary office tower on the same master block; lifts tenant-profile perception of the address.</div>
+          </div>
+          <div class="complex-item">
+            <div class="complex-dot dot-blue"></div>
+            <div><strong>W Hotels Jakarta</strong> — lifestyle luxury hotel; F&amp;B and entertainment destination serving both CW1 and CW2 residents and office workers.</div>
+          </div>
+          <div class="complex-item">
+            <div class="complex-dot dot-blue"></div>
+            <div><strong>The Newton 1 &amp; Newton 2</strong> — twin residential towers totalling 1,000+ units. Largest captive residential population on the Jl. Satrio block; strong built-in workforce for DBS Tower tenants.</div>
+          </div>
+          <div class="complex-item">
+            <div class="complex-dot dot-blue"></div>
+            <div><strong>The Orchard Satrio</strong> — premium condominium with mixed F&amp;B podium. Adds retail foot traffic and residential density to the master block.</div>
+          </div>
+          <div class="complex-item">
+            <div class="complex-dot dot-blue"></div>
+            <div><strong>Fraser Suites + Ascott Sudirman Jakarta</strong> — international serviced apartments (192 units). Corporate expatriate long-stay; active F&amp;B and hospitality contribution to the block.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Retail & Lifestyle Selling Points -->
+    <div class="section-label" style="margin-top:20px; margin-bottom:10px;">Retail &amp; Lifestyle Selling Points — Within &amp; Around Complex</div>
+    <div class="retail-grid">
+      <div class="retail-card">
+        <div class="retail-category">Retail · Podium Direct</div>
+        <div class="retail-name">Lotte Mall</div>
+        <div class="retail-note">Direct lobby-level access; 140,000 sqm premium retail &amp; dining</div>
+      </div>
+      <div class="retail-card">
+        <div class="retail-category">F&amp;B · In-Building</div>
+        <div class="retail-name">Food Court</div>
+        <div class="retail-note">Multi-tenant; directly accessible from DBS Tower lobby</div>
+      </div>
+      <div class="retail-card">
+        <div class="retail-category">F&amp;B · Complex</div>
+        <div class="retail-name">Kopitagram</div>
+        <div class="retail-note">Ground-level coffee concept; part of complex F&amp;B line-up</div>
+      </div>
+      <div class="retail-card">
+        <div class="retail-category">Sports · Complex</div>
+        <div class="retail-name">Padel Pro</div>
+        <div class="retail-note">Premium padel facility; lifestyle amenity serving office tenants</div>
+      </div>
+      <div class="retail-card">
+        <div class="retail-category">Hospitality · CW1 Podium</div>
+        <div class="retail-name">Raffles Hotel</div>
+        <div class="retail-note">5-star dining, bar &amp; meeting rooms; same podium as DBS Tower</div>
+      </div>
+      <div class="retail-card">
+        <div class="retail-category">Banking · Lobby</div>
+        <div class="retail-name">DBS Bank Branch + ATM</div>
+        <div class="retail-note">Lobby floor; full banking services + ATM gallery</div>
+      </div>
+      <div class="retail-card">
+        <div class="retail-category">Culture · In-Complex</div>
+        <div class="retail-name">Ciputra Artpreneur</div>
+        <div class="retail-note">1,157-seat theatre + museum; Jakarta's top CBD cultural venue</div>
+      </div>
+      <div class="retail-card">
+        <div class="retail-category">F&amp;B · In-Building</div>
+        <div class="retail-name">Restaurants</div>
+        <div class="retail-note">Podium level; multiple outlets serving DBS Tower tenant base</div>
+      </div>
+      <div class="retail-card">
+        <div class="retail-category">Hospitality · CW2</div>
+        <div class="retail-name">W Hotels Jakarta</div>
+        <div class="retail-note">Lifestyle hotel on adjacent CW2 block; F&amp;B &amp; event venue</div>
+      </div>
+    </div>
+
+    <!-- Surrounding Commercial -->
+    <div class="section-label" style="margin-bottom:10px;">Surrounding Commercial (Walking Distance)</div>
+    <div class="conn-row">
+      <div class="conn-pill"><strong>ITC Kuningan</strong><span class="dist">~270m · 4 min walk</span></div>
+      <div class="conn-pill"><strong>Mega Kuningan Complex</strong><span class="dist">~307m · 5 min walk</span></div>
+      <div class="conn-pill"><strong>Mall Ambassador</strong><span class="dist">~adjacent · 1–3 min walk</span></div>
+      <div class="conn-pill"><strong>Kuningan City</strong><span class="dist">~630m · 9 min walk</span></div>
+      <div class="conn-pill"><strong>RS Jakarta</strong><span class="dist">10 min drive</span></div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 03 — STREETS & TRANSPORT ══ -->
+  <div class="section">
+    <div class="section-label">Section 03</div>
+    <h2 class="section-title"><span class="icon-box">⬡</span> Streets, Area &amp; Transport Connectivity</h2>
+
+    <div class="street-block" style="margin-bottom:14px;">
+      <div class="spec-label" style="margin-bottom:8px;">Address &amp; Street Context</div>
+      <div style="font-size:13px; color:var(--text-dim); line-height:1.9;">
+        <strong style="color:var(--text);">Primary address:</strong> Jl. Prof. Dr. Satrio Kav. 3-5, Karet Kuningan, Kec. Setiabudi, Jakarta Selatan 12940<br>
+        <strong style="color:var(--text);">Main frontage:</strong> Jl. Prof. Dr. Satrio — major east-west connector linking the Sudirman corridor (west) to Kuningan and Rasuna Said (east). Transjakarta Halte DBS Tower sits directly fronting this side.<br>
+        <strong style="color:var(--text);">Southern boundary:</strong> Jl. Gatot Subroto — major north-south arterial; connects south Jakarta to toll interchanges and the Semanggi node. Halte Transjakarta Gatot Subroto corridor on this side.<br>
+        <strong style="color:var(--text);">Eastern axis:</strong> Jl. H.R. Rasuna Said — entry point to the Kuningan embassy and commercial corridor. Building sits at the western convergence of this road.<br>
+        <strong style="color:var(--text);">Area context:</strong> Mega Kuningan sub-district, sandwiched between Jl. Gatot Subroto (south) and Jl. Satrio (north). DBS Tower occupies the western anchor of this corridor — the closest point to both the Sudirman axis and the MRT network.<br>
+        <strong style="color:var(--text);">Administrative area:</strong> Karet Kuningan, Setiabudi, Jakarta Selatan — South Jakarta ✓ per client brief. Not Central Jakarta.
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-bottom:10px;">Public Transport Access</div>
+    <div class="conn-row">
+      <div class="conn-pill mrt">🚇 MRT Bendungan Hilir (Benhil)<span class="dist">~417m · 6–7 min walk from main lobby entrance</span></div>
+      <div class="conn-pill bus">🚌 Halte DBS Tower (Transjakarta)<span class="dist">Directly fronting Jl. Satrio — building-front stop</span></div>
+      <div class="conn-pill bus">🚌 Halte Gatot Subroto (Transjakarta)<span class="dist">South side · multiple corridor lines</span></div>
+    </div>
+
+    <div style="background:var(--surface-2); border:1px solid var(--border); padding:14px 18px; font-size:12px; color:var(--text-muted); line-height:1.75;">
+      <strong style="color:var(--text);">MRT Note — Closest MRT of the Three Shortlisted Buildings:</strong> At ~417m / 6–7 min walk from the main lobby, MRT Bendungan Hilir (Benhil) is the shortest MRT walking distance in this shortlist — closer than Equity Tower's Istora Mandiri (~500–900m) and Treasury Tower's Senayan (~650m). Bendungan Hilir sits on the same North-South MRT Line (Lebak Bulus ↔ Bundaran HI), one stop north of Istora Mandiri, connecting DBS Tower workers directly to Blok M, Senayan, Dukuh Atas, and Bundaran HI without transfer. Transjakarta lines 1P, 4C, 5F, 6D, 6K, 9, M44 stop directly at Halte DBS Tower on Jl. Satrio — the only building in this shortlist with its own named Transjakarta halte at the front door.
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    Sections 01–03 only. DD Questions (Q1–Q7), financial model, and risk flags available separately (see full DBS Tower fact sheet). All specifications sourced from PT Ciputra official documentation, JLL Indonesia, KF Map, ruangkantorku.com, sewakantorcbd.com, and Moovit transit data. MRT distance per Moovit (417m / 6 min from main entrance). HGB remaining term is estimated; verify exact certificate from seller/PPAT. This document is prepared for internal use by Kunci Realty and is not financial advice.
+  </div>
+
+</div>
+</body>
+</html>
